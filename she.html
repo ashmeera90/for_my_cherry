@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Cherry 🍒</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Nunito:wght@400;700&family=Quicksand:wght@500&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+    <style>
+       
+        :root {
+            --cherry-red: #D2042D;
+            --soft-pink: #FFC0CB;
+            --cream: #FFFDD0;
+            --text-dark: #4A0404;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: #fff5f7;
+            
+            background-image: radial-gradient(#ffccd5 15%, transparent 16%), radial-gradient(#ffccd5 15%, transparent 16%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            font-family: 'Nunito', sans-serif;
+            color: var(--text-dark);
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg'  width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>🍒</text></svg>") 16 0, auto;
+            
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Dancing Script', cursive;
+            text-align: center;
+        }
+
+        
+        .trail {
+            position: absolute;
+            height: 10px;
+            width: 10px;
+            border-radius: 50%;
+            background: var(--cherry-red);
+            pointer-events: none;
+            z-index: 9999;
+            animation: fadeOut 1s linear forwards;
+        }
+
+        @keyframes fadeOut {
+            to {
+                opacity: 0;
+                transform: scale(0);
+            }
+        }
+
+        
+        #intro-screen {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(135deg, #fff0f3 0%, #ffd6e0 100%);
+            z-index: 100;
+            position: relative;
+            transition: transform 0.8s ease-in-out;
+        }
+
+        .envelope {
+            width: 300px;
+            height: 200px;
+            background: #ff85a2;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            border-radius: 10px;
+            transition: transform 0.3s;
+        }
+
+        .envelope:hover {
+            transform: scale(1.05) rotate(2deg);
+        }
+
+        .envelope::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            border-left: 150px solid transparent;
+            border-right: 150px solid transparent;
+            border-top: 100px solid #ff5c8d;
+        }
+
+        .wax-seal {
+            width: 60px;
+            height: 60px;
+            background: var(--cherry-red);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 30px;
+            z-index: 2;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        #main-content {
+            display: none;
+            padding-bottom: 100px;
+        }
+
+        .section {
+            padding: 60px 20px;
+            max-width: 900px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-text {
+            font-size: 4rem;
+            color: var(--cherry-red);
+            text-shadow: 3px 3px 0px #fff;
+            animation: popIn 1s ease;
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            80% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        
+        .grid-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            padding: 20px;
+            max-width: 650px; 
+            margin: 0 auto;
+        }
+
+        .tilt-card {
+            width: 250px;
+            background: white;
+            padding: 15px;
+            padding-bottom: 25px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+            border-radius: 5px;
+            transform-style: preserve-3d;
+            transform: perspective(1000px);
+            transition: transform 0.1s;
+            cursor: pointer;
+            text-align: center;
+        }
+
+        .tilt-card img {
+            width: 100%;
+            height: 250px;
+            object-fit: cover;
+            border-radius: 3px;
+            border: 1px solid #eee;
+            pointer-events: none;
+            
+        }
+        .glass-panel {
+            text-align: center;
+            width: 100%;
+        }
+
+        .caption {
+            font-family: 'Quicksand', sans-serif;
+            margin-top: 15px;
+            color: #555;
+            font-weight: bold;
+            font-size: 1.1rem;
+            text-align: center;
+        }
+
+        
+        .memory-modal {
+            display: none;
+            position: fixed;
+            z-index: 10000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s;
+        }
+
+        .memory-content {
+            background: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            max-width: 90%;
+            width: 350px;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+            border: 4px solid #ffb3c1;
+            animation: scaleUp 0.3s;
+        }
+
+        .memory-content img {
+            width: 100%;
+            max-height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            border: 2px solid #eee;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 30px;
+            color: #ff4d6d;
+            cursor: pointer;
+            font-weight: bold;
+            transition: transform 0.2s;
+        }
+
+        .close-modal:hover {
+            transform: scale(1.2);
+            color: #d00000;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        @keyframes scaleUp {
+            from {
+                transform: scale(0.8);
+            }
+
+            to {
+                transform: scale(1);
+            }
+        }
+
+        
+
+        .notes-area {
+            height: 500px;
+            position: relative;
+            background: rgba(255, 255, 255, 0.5);
+            border: 3px dashed var(--soft-pink);
+            border-radius: 20px;
+            margin: 20px 0;
+            overflow: hidden;
+        }
+
+        .sticky-note {
+            width: 180px;
+            height: 180px;
+            position: absolute;
+            background: #fff0f5;
+            padding: 20px;
+            box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.2);
+            font-family: 'Dancing Script', cursive;
+            font-size: 1.6rem;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            cursor: grab;
+            transform: rotate(-5deg);
+            transition: box-shadow 0.2s;
+            user-select: none;
+        }
+
+        .sticky-note:active {
+            cursor: grabbing;
+            box-shadow: 10px 10px 25px rgba(0, 0, 0, 0.3);
+            z-index: 100 !important;
+        }
+
+        .sticky-note::after {
+            content: '📌';
+            position: absolute;
+            top: -10px;
+            left: 45%;
+            font-size: 20px;
+        }
+
+        
+
+        .letter-container {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            border: 2px solid var(--cherry-red);
+            max-width: 600px;
+            margin: 0 auto;
+            min-height: 200px;
+            text-align: left;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        .letter-container::before {
+            content: '🍒';
+            position: absolute;
+            top: -25px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 40px;
+            background: white;
+            padding: 0 10px;
+            background: transparent; 
+            padding: 0;
+        }
+
+
+        #typewriter-text {
+            font-family: 'Quicksand', sans-serif;
+            font-size: 1.2rem;
+            line-height: 1.8;
+            color: #333;
+            white-space: pre-wrap;
+            
+        }
+
+        .cursor-blink {
+            display: inline-block;
+            width: 2px;
+            height: 20px;
+            background: black;
+            animation: blink 0.7s infinite;
+        }
+
+        @keyframes blink {
+            50% {
+                opacity: 0;
+            }
+        }
+
+
+        .cherry-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            font-size: 24px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+
+        
+        .btn-group button {
+            padding: 15px 40px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            margin: 10px;
+            font-family: 'Fredoka One', cursive;
+        }
+
+        .yes-btn {
+            background: var(--cherry-red);
+            color: white;
+        }
+
+        .no-btn {
+            background: white;
+            border: 2px solid var(--cherry-red);
+            color: var(--cherry-red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="cherry-bg" id="cherry-rain"></div>
+
+    <div id="intro-screen">
+        <div class="envelope" onclick="openWebsite()">
+            <div class="wax-seal">🍒</div>
+        </div>
+        <h2 style="margin-top: 20px; color: #d2042d;">For uhh...</h2>
+    </div>
+
+    <div id="main-content">
+
+        <div class="section visible">
+            <h1 class="hero-text">Hey Baby! ❤️🍒</h1>
+            <p style="
+                font-size: 2.5rem; 
+                font-family: 'Dancing Script', cursive; 
+                color: #d00000; 
+                line-height: 1.4;
+                text-shadow: 1px 1px 0px rgba(255,255,255,0.5);">
+                This little world is made just for you.<br>
+                Even though we are far, you are always close to my heart.
+            </p>
+        </div>
+
+        <div class="glass-panel">
+            <h2>Pieces of My Heart</h2>
+            <p>(Click on the photos to read a memory ✨)</p>
+
+            <div class="grid-container">
+
+                <div class="tilt-card"
+                    onclick="openMemory('her01.jpeg', 'Her Smile ⭐', 'This smile lights up my entire world. I remember this day so perfectly. You looked stunning!')">
+                    <img src="her01.jpeg" alt="Her Smile">
+                    <div class="caption"> Her Smile ⭐</div>
+                </div>
+
+                <div class="tilt-card"
+                    onclick="openMemory('her02.jpeg', 'Adorable uhh', 'I just want to squeeze you! You are the cutest teddy bear in the existence of the universe. 🧸')">
+                    <img src="her02.jpeg" alt="Adorable">
+                    <div class="caption">Adorable uhh</div>
+                </div>
+
+                <div class="tilt-card"
+                    onclick="openMemory('her03.jpeg', 'Cutie Pie', 'My beautiful girl. Every time I look at this photo, I get butterflies. 🦋')">
+                    <img src="her03.jpeg" alt="Cutie">
+                    <div class="caption">Cutie Pie</div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="memory-modal" class="memory-modal" onclick="closeMemory()">
+            <div class="memory-content" onclick="event.stopPropagation()">
+                <span class="close-modal" onclick="closeMemory()">&times;</span>
+                <img id="modal-img" src="" alt="Memory">
+                <h2 id="modal-title" style="color: #d00000; font-family: 'Dancing Script'; margin-bottom: 10px;"></h2>
+                <p id="modal-msg" style="font-family: 'Quicksand'; color: #555; font-size: 1.1rem;"></p>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>Why I Love You</h2>
+            <p style="color:#777;">(Drag these notes around! Arrange them however you like)</p>
+
+            <div class="notes-area" id="drag-area">
+                <div class="sticky-note" style="background:#fff0f5">Your smile is my favorite thing in this world.</div>
+                <div class="sticky-note" style="background:#e6e6fa">Even from far away, your hugs still warm my heart.
+                </div>
+                <div class="sticky-note" style="background:#f0fff0">Sweet like cherries… that’s exactly how you are to
+                    me.</div>
+                <div class="sticky-note" style="background:#fffacd">Your kind heart is one of the reasons I love you so
+                    much.</div>
+                <div class="sticky-note" style="background:#ffe4e1">I love you just the way you are. Never change, baby.
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>A Little Letter...</h2>
+            <div class="letter-container" id="letter-box">
+                <span id="typewriter-text"></span><span class="cursor-blink">|</span>
+            </div>
+        </div>
+
+        <div class="section">
+            <h1>Will you be my Valentine?</h1>
+            <div class="btn-group">
+                <button class="yes-btn" onclick="celebrate()">YES! 💖</button>
+                <button class="no-btn" id="noBtn" onmouseover="moveNo()">No</button>
+            </div>
+        </div>
+        <audio id="bg-music" loop>
+            <source src="song.mp3" type="audio/mpeg">
+        </audio>
+
+    </div>
+
+    <script>
+        
+
+        document.addEventListener('mousemove', function (e) {
+            const trail = document.createElement('div');
+            trail.classList.add('trail');
+            trail.style.left = e.pageX + 'px';
+            trail.style.top = e.pageY + 'px';
+
+            
+            const colors = ['#D2042D', '#FFC0CB', '#FF69B4'];
+            trail.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            document.body.appendChild(trail);
+            setTimeout(() => trail.remove(), 1000);
+        });
+
+        
+        function openWebsite() {
+            const intro = document.getElementById('intro-screen');
+            const main = document.getElementById('main-content');
+            const audio = document.getElementById('bg-music');
+
+            
+            if (audio) {
+                audio.volume = 0.5; 
+                audio.play().catch(error => {
+                    console.log("Audio play failed. User interaction needed.");
+                });
+            }
+
+            
+            intro.style.transform = 'translateY(-100vh)';
+            setTimeout(() => {
+                intro.style.display = 'none';
+                main.style.display = 'block';
+
+                
+                if (typeof initDraggables === 'function') { initDraggables(); }
+                if (typeof checkScroll === 'function') { checkScroll(); }
+            }, 800);
+        }
+
+        
+        function tilt(e, card) {
+            const rect = card.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const y = e.clientY - rect.top;
+
+            const centerX = rect.width / 2;
+            const centerY = rect.height / 2;
+
+            const rotateX = ((y - centerY) / centerY) * -20; 
+            const rotateY = ((x - centerX) / centerX) * 20;
+
+            card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.05)`;
+        }
+
+        function resetTilt(card) {
+            card.style.transform = `perspective(1000px) rotateX(0deg) rotateY(0deg) scale(1)`;
+        }
+
+        
+        function initDraggables() {
+            const notes = document.querySelectorAll('.sticky-note');
+            const area = document.getElementById('drag-area');
+
+            
+            notes.forEach(note => {
+                note.style.left = Math.random() * (area.offsetWidth - 200) + 'px';
+                note.style.top = Math.random() * (area.offsetHeight - 200) + 'px';
+
+                let isDragging = false;
+                let startX, startY, initialLeft, initialTop;
+
+                note.addEventListener('mousedown', (e) => {
+                    isDragging = true;
+                    startX = e.clientX;
+                    startY = e.clientY;
+                    initialLeft = note.offsetLeft;
+                    initialTop = note.offsetTop;
+                    note.style.zIndex = 1000; 
+                });
+
+                window.addEventListener('mousemove', (e) => {
+                    if (!isDragging) return;
+                    const dx = e.clientX - startX;
+                    const dy = e.clientY - startY;
+                    note.style.left = `${initialLeft + dx}px`;
+                    note.style.top = `${initialTop + dy}px`;
+                });
+
+                window.addEventListener('mouseup', () => {
+                    isDragging = false;
+                    note.style.zIndex = 1; 
+                });
+            });
+        }
+
+        
+
+        const letterContent = `My Dearest Cherry,
+
+
+This is not just a website… it’s a small piece of my heart, made only for you.
+
+Even though we are far from each other, you are always with me — in my thoughts, in my smile, and in my heart. Distance may keep us apart, but it only makes my love for you stronger every day.
+
+You make my life brighter, my days happier, and my world more beautiful. Just knowing you are mine gives me so much peace and joy.
+
+I made this to remind you that you are deeply loved, truly special, and very important to me.
+
+Thank you for being my baby, my sweetheart, my comfort, and my favorite person.
+
+No matter how far we are, my heart is always with you.
+
+Happy Valentine’s Day, my love ❤️ 
+
+lllooovvveee  uhhhh.....!
+
+your yuvi
+
+        `;
+
+        let i = 0;
+        let hasTyped = false;
+
+        function typeWriter() {
+            if (i < letterContent.length) {
+                document.getElementById("typewriter-text").innerHTML += letterContent.charAt(i);
+                i++;
+                setTimeout(typeWriter, 50); 
+            }
+        }
+
+        
+        window.addEventListener('scroll', () => {
+            const letterBox = document.getElementById('letter-box');
+            const position = letterBox.getBoundingClientRect().top;
+            const screenPosition = window.innerHeight / 1.3;
+
+            if (position < screenPosition && !hasTyped) {
+                hasTyped = true;
+                typeWriter();
+            }
+
+            
+            document.querySelectorAll('.section').forEach(sec => {
+                if (sec.getBoundingClientRect().top < window.innerHeight / 1.2) {
+                    sec.classList.add('visible');
+                }
+            });
+        });
+
+        
+        function createRain() {
+            const container = document.getElementById('cherry-rain');
+            const emojis = ['🍒', '🌸', '❤️'];
+            setInterval(() => {
+                const el = document.createElement('div');
+                el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                el.classList.add('falling-item');
+                el.style.left = Math.random() * 100 + 'vw';
+                el.style.animationDuration = Math.random() * 3 + 3 + 's';
+                container.appendChild(el);
+                setTimeout(() => el.remove(), 6000);
+            }, 300);
+        }
+        createRain();
+
+        
+        function openMemory(imgSrc, title, text) {
+            const modal = document.getElementById('memory-modal');
+            const modalImg = document.getElementById('modal-img');
+            const modalTitle = document.getElementById('modal-title');
+            const modalMsg = document.getElementById('modal-msg');
+
+            modalImg.src = imgSrc;
+            modalTitle.innerText = title;
+            modalMsg.innerText = text;
+
+            modal.style.display = 'flex';
+        }
+
+        
+        function closeMemory() {
+            document.getElementById('memory-modal').style.display = 'none';
+        }
+
+        
+        function moveNo() {
+            const btn = document.getElementById('noBtn');
+            btn.style.position = 'absolute';
+            btn.style.left = Math.random() * 80 + '%';
+            btn.style.top = Math.random() * 80 + '%';
+        }
+
+        function celebrate() {
+            confetti({ particleCount: 150, spread: 70, origin: { y: 0.6 } });
+            alert("One day no distance, only us. For now, let's make this moment ours, my love, I will always love you. 💫❤️");
+
+        }
+
+    </script>
+</body>
+
+</html>
